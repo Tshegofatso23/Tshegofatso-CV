@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tshegofatso Mahlangu — CV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#e8e8e8;
+    padding:2rem;
+    font-family:'Source Sans 3',sans-serif;
+    line-height:1.5;
+}
+
+.cv-wrap{
+    background:#fff;
+    max-width:1000px;
+    margin:0 auto;
+    box-shadow:0 4px 32px rgba(0,0,0,0.13);
+}
+
+/* HEADER */
+
+.cv-header{
+    background:#0d1b3e;
+    padding:2.2rem 2.5rem 1.8rem;
+    text-align:center;
+}
+
+.cv-header h1{
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    font-weight:700;
+    color:#fff;
+    letter-spacing:0.04em;
+    margin-bottom:7px;
+}
+
+.tagline{
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.contact-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:5px 18px;
+}
+
+.contact-row span,
+.contact-row a{
+    font-size:12px;
+    color:#c8c4b4;
+    text-decoration:none;
+}
+
+.sep{
+    color:rgba(212,175,55,0.4);
+}
+
+/* BODY */
+
+.cv-body{
+    display:grid;
+    grid-template-columns:255px 1fr;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    background:#111d3a;
+    color:#e8e4d4;
+    padding:2rem 1.3rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.7rem;
+}
+
+.sidebar-section-label{
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#d4af37;
+    margin-bottom:0.65rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.sidebar-section-label::after{
+    content:'';
+    flex:1;
+    height:0.5px;
+    background:rgba(212,175,55,0.25);
+}
+
+.skill-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+}
+
+.skill-tag{
+    background:rgba(212,175,55,0.1);
+    border:0.5px solid rgba(212,175,55,0.25);
+    color:#d9d4c0;
+    font-size:10.5px;
+    padding:2px 7px;
+    border-radius:3px;
+    line-height:1.5;
+}
+
+.lang-item{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#c0bcac;
+    padding:4px 0;
+    border-bottom:0.5px solid rgba(255,255,255,0.05);
+}
+
+.lang-level{
+    color:rgba(212,175,55,0.65);
+    font-size:11px;
+}
+
+.affil-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.affil-list li{
+    font-size:11px;
+    color:#c0bcac;
+    line-height:1.5;
+}
+
+.ref-item{
+    font-size:11px;
+    color:#c0bcac;
+    line-height:1.5;
+    margin-bottom:14px;
+}
+
+.ref-item strong{
+    color:#fff;
+    display:block;
+    margin-bottom:2px;
+}
+
+.ref-item a{
+    color:#d4af37;
+    text-decoration:none;
+}
+
+/* MAIN */
+
+.main{
+    padding:2rem 2rem 2rem 2.25rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.8rem;
+}
+
+.profile-block{
+    background:#f5f3ee;
+    border-left:3px solid #d4af37;
+    padding:1rem 1.1rem;
+    border-radius:0 4px 4px 0;
+}
+
+.profile-block p{
+    font-size:12.5px;
+    line-height:1.8;
+    color:#2c2c3e;
+}
+
+.section-head{
+    font-family:'Playfair Display',serif;
+    font-size:15px;
+    font-weight:600;
+    color:#0d1b3e;
+    border-bottom:1.5px solid #d4af37;
+    padding-bottom:4px;
+    margin-bottom:1rem;
+}
+
+.exp-item{
+    margin-bottom:1.4rem;
+}
+
+.exp-head{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:2px;
+}
+
+.exp-title{
+    font-size:13px;
+    font-weight:600;
+    color:#0d1b3e;
+}
+
+.exp-date{
+    font-size:11px;
+    color:#d4af37;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.exp-org{
+    font-size:11.5px;
+    color:#666;
+    font-style:italic;
+    margin-bottom:5px;
+}
+
+.exp-bullets{
+    list-style:none;
+}
+
+.exp-bullets li{
+    font-size:12px;
+    color:#333;
+    line-height:1.65;
+    padding-left:14px;
+    position:relative;
+    margin-bottom:4px;
+}
+
+.exp-bullets li::before{
+    content:'▸';
+    position:absolute;
+    left:0;
+    color:#d4af37;
+    font-size:9px;
+    top:4px;
+}
+
+/* EDUCATION */
+
+.edu-item{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:1rem;
+}
+
+.edu-left .deg{
+    font-size:12.5px;
+    font-weight:600;
+    color:#0d1b3e;
+}
+
+.edu-left .inst{
+    font-size:11.5px;
+    color:#666;
+    font-style:italic;
+}
+
+.edu-left .note{
+    font-size:11px;
+    color:#666;
+    margin-top:2px;
+    line-height:1.5;
+}
+
+.edu-date{
+    font-size:11px;
+    color:#d4af37;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+/* PUBLICATIONS */
+
+.pub-item{
+    margin-bottom:0.9rem;
+}
+
+.pub-title{
+    font-size:12px;
+    font-weight:600;
+    color:#0d1b3e;
+    line-height:1.5;
+}
+
+.pub-meta{
+    font-size:11px;
+    color:#666;
+    line-height:1.6;
+}
+
+.badge{
+    display:inline-block;
+    font-size:9px;
+    font-weight:700;
+    padding:1px 6px;
+    border-radius:3px;
+    text-transform:uppercase;
+    margin-right:6px;
+}
+
+.badge-oral{
+    background:#fdf6e3;
+    color:#b58900;
+}
+
+.badge-accepted{
+    background:rgba(13,100,62,0.1);
+    color:#0a4f30;
+}
+
+.badge-pres{
+    background:rgba(13,27,62,0.09);
+    color:#0d1b3e;
+}
+
+.badge-train{
+    background:rgba(13,27,62,0.09);
+    color:#0d1b3e;
+}
+
+/* PRINT */
+
+@media print{
+    body{
+        background:#fff;
+        padding:0;
+    }
+
+    .cv-wrap{
+        box-shadow:none;
+        max-width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cv-wrap">
+
+<header class="cv-header">
+    <h1>Tshegofatso Mahlangu</h1>
+
+    <div class="tagline">
+        Molecular Virologist · Bioinformatician · PhD Candidate
+    </div>
+
+    <div class="contact-row">
+        <span>tmahlangu222@gmail.com</span>
+        <span class="sep">·</span>
+        <span>+27 60 450 3877</span>
+        <span class="sep">·</span>
+        <span>Cape Town, South Africa</span>
+        <span class="sep">·</span>
+        <a href="https://linkedin.com/in/tshegomahlangu">linkedin.com/in/tshegomahlangu</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/Tshegofatso23">github.com/Tshegofatso23</a>
+    </div>
+</header>
+
+<div class="cv-body">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div>
+    <div class="sidebar-section-label">Bioinformatics</div>
+
+    <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">minimap2</span>
+        <span class="skill-tag">samtools</span>
+        <span class="skill-tag">taxonomizr</span>
+        <span class="skill-tag">NGS pipeline development</span>
+        <span class="skill-tag">metagenomic analysis</span>
+        <span class="skill-tag">pathogen surveillance</span>
+    </div>
+</div>
+
+<div>
+    <div class="sidebar-section-label">Sequencing</div>
+
+    <div class="skill-tags">
+        <span class="skill-tag">Oxford Nanopore</span>
+        <span class="skill-tag">Ion Torrent</span>
+        <span class="skill-tag">Sanger Sequencing</span>
+    </div>
+</div>
+
+<div>
+    <div class="sidebar-section-label">Molecular & Lab</div>
+
+    <div class="skill-tags">
+        <span class="skill-tag">qPCR / PCR</span>
+        <span class="skill-tag">Nucleic Acid Extraction</span>
+        <span class="skill-tag">Primer Design</span>
+        <span class="skill-tag">PBMC Isolation</span>
+        <span class="skill-tag">Assay Development</span>
+        <span class="skill-tag">Cloning</span>
+    </div>
+</div>
+
+<div>
+    <div class="sidebar-section-label">Quality & Documentation</div>
+
+    <div class="skill-tags">
+        <span class="skill-tag">SOP Authoring</span>
+        <span class="skill-tag">Root Cause Analysis</span>
+        <span class="skill-tag">IQ/OQ/PQ Frameworks</span>
+        <span class="skill-tag">Statistical Analysis</span>
+        <span class="skill-tag">Manuscript Preparation</span>
+    </div>
+</div>
+
+<div>
+    <div class="sidebar-section-label">Languages</div>
+
+    <div class="lang-item">
+        <span>English</span>
+        <span class="lang-level">Fluent</span>
+    </div>
+
+    <div class="lang-item">
+        <span>IsiZulu</span>
+        <span class="lang-level">Native</span>
+    </div>
+
+    <div class="lang-item">
+        <span>Afrikaans</span>
+        <span class="lang-level">Conversational</span>
+    </div>
+</div>
+
+<div>
+    <div class="sidebar-section-label">Affiliations</div>
+
+    <ul class="affil-list">
+        <li>Golden Key International Honour Society</li>
+        <li>Social Club Committee · Division of Medical Virology</li>
+    </ul>
+</div>
+
+<div>
+    <div class="sidebar-section-label">References</div>
+
+    <div class="ref-item">
+        <strong>Professor Gert van Zyl</strong>
+        Supervisor & Line Manager<br>
+        Division of Medical Virology, Stellenbosch University<br>
+        <a href="mailto:guvz@sun.ac.za">guvz@sun.ac.za</a><br>
+        021 938 9691
+    </div>
+
+    <div class="ref-item">
+        <strong>Professor Tongai Maponga</strong>
+        PhD Co-supervisor<br>
+        Division of Medical Virology, Stellenbosch University<br>
+        <a href="mailto:tongai@sun.ac.za">tongai@sun.ac.za</a><br>
+        021 938 9357
+    </div>
+</div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<div class="profile-block">
+    <p>
+        Molecular virologist and bioinformatician with 4+ years of research experience at Stellenbosch University, specialising in agnostic metagenomic virus discovery, NGS platform evaluation, and bioinformatics pipeline development. Experienced in translating complex sequencing data into actionable diagnostic insights across clinical and research settings. Skilled in sequencing workflow validation, SOP development, molecular diagnostics, and multidisciplinary scientific collaboration.
+    </p>
+</div>
+
+<section>
+
+<div class="section-head">
+    Research & Professional Experience
+</div>
+
+<div class="exp-item">
+
+    <div class="exp-head">
+        <div class="exp-title">
+            PhD Candidate — Medical Virology
+        </div>
+
+        <div class="exp-date">
+            2025 – Present
+        </div>
+    </div>
+
+    <div class="exp-org">
+        Division of Medical Virology, Stellenbosch University · Tygerberg Campus
+    </div>
+
+    <ul class="exp-bullets">
+
+        <li>
+            Conducting PhD research on agnostic metagenomic virus discovery using Oxford Nanopore and Ion Torrent sequencing platforms across CSF and small mammal tissue specimens.
+        </li>
+
+        <li>
+            Evaluating viral metagenomic approaches for unbiased virus characterisation in human samples and wildlife reservoirs.
+        </li>
+
+        <li>
+            Addressing the global diagnostic gap in CNS diseases where approximately 50% of cases remain undiagnosed.
+        </li>
+
+        <li>
+            Developing and optimising bioinformatics pipelines using Python, R, minimap2, samtools, and taxonomizr for pathogen-blind viral surveillance.
+        </li>
+
+        <li>
+            Conducted comparative evaluation of Ion Torrent vs. Oxford Nanopore sequencing technologies, applying statistical analysis to support data-driven conclusions on diagnostic utility.
+        </li>
+
+        <li>
+            Managing Section 20 permit applications with DALRRD for small mammal sampling in the Vaalbos Rocky Shrubland.
+        </li>
+
+        <li>
+            Collaborating with multidisciplinary clinical and research teams across project design, data interpretation, and manuscript preparation.
+        </li>
+
+    </ul>
+</div>
+
+<div class="exp-item">
+
+    <div class="exp-head">
+        <div class="exp-title">
+            Research Assistant — Medical Virology
+        </div>
+
+        <div class="exp-date">
+            2022 – Present
+        </div>
+    </div>
+
+    <div class="exp-org">
+        Division of Medical Virology, Stellenbosch University · Tygerberg Campus
+    </div>
+
+    <ul class="exp-bullets">
+
+        <li>
+            Supported multiple virology research projects involving molecular diagnostics, sequencing workflows, and pathogen discovery.
+        </li>
+
+        <li>
+            Led technical validation and performance comparison of NGS platforms including Oxford Nanopore and Ion Torrent technologies.
+        </li>
+
+        <li>
+            Assisted in molecular assay development and validation for viral detection in clinical specimens.
+        </li>
+
+        <li>
+            Managed laboratory logistics, workflow coordination, and experimental organisation within a high-throughput research environment.
+        </li>
+
+        <li>
+            Developed paediatric assent and informed consent documentation for ethics and clinical research compliance.
+        </li>
+
+        <li>
+            Authored and maintained SOPs, quality documentation, and laboratory records ensuring traceability and compliance standards.
+        </li>
+
+        <li>
+            Performed root cause analysis for assay failures and sequencing workflow troubleshooting.
+        </li>
+
+    </ul>
+</div>
+
+</section>
+
+<section>
+
+<div class="section-head">
+    Education
+</div>
+
+<div class="edu-item">
+
+    <div class="edu-left">
+
+        <div class="deg">
+            PhD in Medical Virology
+            <span style="font-weight:400;color:#999;font-size:11px;">
+                (Candidate)
+            </span>
+        </div>
+
+        <div class="inst">
+            Stellenbosch University
+        </div>
+
+        <div class="note">
+            Research focus: Agnostic metagenomic virus discovery, pathogen-blind surveillance, Oxford Nanopore sequencing, and diagnostic tool evaluation in Sub-Saharan Africa.
+        </div>
+
+    </div>
+
+    <div class="edu-date">
+        2025 – Present
+    </div>
+
+</div>
+
+<div class="edu-item">
+
+    <div class="edu-left">
+
+        <div class="deg">
+            MSc in Medical Virology
+        </div>
+
+        <div class="inst">
+            Stellenbosch University
+        </div>
+
+        <div class="note">
+            Dissertation focused on molecular assay development and validation for underdiagnosed viral pathogens associated with neonatal sepsis.
+        </div>
+
+    </div>
+
+    <div class="edu-date">
+        2021 – 2022
+    </div>
+
+</div>
+
+<div class="edu-item">
+
+    <div class="edu-left">
+
+        <div class="deg">
+            BSc (Honours) in Wine Biotechnology
+        </div>
+
+        <div class="inst">
+            Stellenbosch University
+        </div>
+
+        <div class="note">
+            Advanced molecular microbiology, fermentation biotechnology, and applied microbial systems.
+        </div>
+
+    </div>
+
+    <div class="edu-date">
+        2020
+    </div>
+
+</div>
+
+<div class="edu-item">
+
+    <div class="edu-left">
+
+        <div class="deg">
+            BSc in Molecular Biology & Biotechnology
+        </div>
+
+        <div class="inst">
+            Stellenbosch University
+        </div>
+
+        <div class="note">
+            Majors: Genetics and Microbiology.
+        </div>
+
+    </div>
+
+    <div class="edu-date">
+        2017 – 2019
+    </div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="section-head">
+    Publications, Presentations & Scientific Training
+</div>
+
+<div class="pub-item">
+
+    <div class="pub-title">
+        <span class="badge badge-oral">Oral Presentation</span>
+        International Congress on Infectious Diseases (ICID 2024), Cape Town
+    </div>
+
+    <div class="pub-meta">
+        “Investigating an agnostic metagenomic virus discovery tool:
+        Ion Torrent vs. Oxford Nanopore Technology.”
+        Published abstract in <em>International Journal of Infectious Diseases</em>,
+        Volume 145, Supplement 1.
+        DOI: 10.1016/j.ijid.2024.107457
+    </div>
+
+</div>
+
+<div class="pub-item">
+
+    <div class="pub-title">
+        <span class="badge badge-accepted">Accepted</span>
+        Virology Africa Conference 2026
+    </div>
+
+    <div class="pub-meta">
+        Accepted scientific presentation on metagenomic virus discovery and sequencing platform evaluation.
+    </div>
+
+</div>
+
+<div class="pub-item">
+
+    <div class="pub-title">
+        <span class="badge badge-pres">Presenter</span>
+        3rd African Microbiome Symposium (2024), Cape Town
+    </div>
+
+    <div class="pub-meta">
+        Presented preliminary PhD findings on viral metagenomics, pathogen discovery, and diagnostic tool development.
+    </div>
+
+</div>
+
+<div class="pub-item">
+
+    <div class="pub-title">
+        <span class="badge badge-train">Scientific Training</span>
+        Metagenomic Virus Discovery Workshop (MVDW), Stellenbosch (2025)
+    </div>
+
+    <div class="pub-meta">
+        Advanced metagenomic data analysis training under international industry and academic expert mentorship.
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+</div>
+
+</body>
+</html>
